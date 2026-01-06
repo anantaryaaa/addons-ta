@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Menu Item utama untuk Cashflow Prediction -->
+        <menuitem id="menu_cashflow_prediction_main"
+                    name="Cashflow Prediction"
+                    parent="account.menu_finance"
+                    sequence="50"/>
+
+        <!-- Menu Item untuk Wizard -->
+        <menuitem id="menu_cashflow_prediction_wizard"
+                    name="Create Prediction"
+                    parent="menu_cashflow_prediction_main"
+                    action="action_cashflow_prediction_wizard"
+                    sequence="10"/>
+
+    </data>
+</odoo>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Form View untuk Cashflow Prediction Wizard -->
+        <record id="view_cashflow_prediction_wizard_form" model="ir.ui.view">
+            <field name="name">cashflow.prediction.wizard.form</field>
+            <field name="model">cashflow.prediction.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Cashflow Prediction">
+                    <group>
+                        <group>
+                            <field name="dataset_file" filename="dataset_filename"/>
+                            <field name="n_forecast"/>
+                            <field name="status_message" readonly="1"/>
+
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="action_run_prediction" 
+                            string="Run Prediction" 
+                            type="object" 
+                            class="btn-primary"/>
+                        <button string="Lihat Grafik" type="action" class="btn-secondary" invisible="status_message == False" name="cashflow_prediction.action_cashflow_prediction_grafana_iframe"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <!-- Window Action untuk Wizard -->
+        <record id="action_cashflow_prediction_wizard" model="ir.actions.act_window">
+            <field name="name">Cashflow Prediction</field>
+            <field name="res_model">cashflow.prediction.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_cashflow_prediction_wizard_form"/>
+            <field name="target">new</field>
+            <field name="context">{}</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,26 @@
+<odoo>
+    <data>
+        <record id="view_cashflow_prediction_grafana_iframe" model="ir.ui.view">
+            <field name="name">cashflow.prediction.grafana.iframe</field>
+            <field name="model">cashflow.prediction.grafana</field>
+            <field name="arch" type="xml">
+                <form string="Grafana Cashflow Prediction">
+                    <sheet>
+                        <div style="height:80vh;">
+                            <iframe src="http://localhost:3000/d/d9c40ae4-f463-4cfb-9a08-34c090df8421/cashflow-prediction-dashboard?orgId=1&amp;from=now-6h&amp;to=now&amp;timezone=browser"
+                                    width="100%" height="100%" frameborder="0" allowfullscreen="true"></iframe>
+                        </div>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_cashflow_prediction_grafana_iframe" model="ir.actions.act_window">
+            <field name="name">Grafana Cashflow Prediction</field>
+            <field name="res_model">cashflow.prediction.grafana</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_cashflow_prediction_grafana_iframe"/>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>
